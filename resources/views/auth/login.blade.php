@@ -2,35 +2,44 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - SCEE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f4; }
-        .login-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 300px; }
-        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
-        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
-        .error { color: red; font-size: 0.9rem; margin-bottom: 10px; }
+        body { background: #f8f9fa; height: 100vh; display: flex; align-items: center; }
+        .card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .btn-primary { border-radius: 8px; padding: 10px; font-weight: bold; }
     </style>
 </head>
 <body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold text-primary">SCEE</h3>
+                        <p class="text-muted">Sistema de Estoque e Empréstimos</p>
+                    </div>
 
-<div class="login-card">
-    <h2>Acesso ao SCEE</h2>
-    
-    @if($errors->has('erro'))
-        <div class="error">{{ $errors->first('erro') }}</div>
-    @endif
+                    @if($errors->has('erro'))
+                        <div class="alert alert-danger text-center">{{ $errors->first('erro') }}</div>
+                    @endif
 
-    <form action="{{ route('login.post') }}" method="POST">
-        @csrf
-        <label>Login:</label>
-        <input type="text" name="login" placeholder="Ex: admin ou prof" required>
-
-        <label>Senha:</label>
-        <input type="password" name="password" placeholder="Ex: 123 ou qwer" required>
-
-        <button type="submit">ENTRAR</button>
-    </form>
-</div>
-
+                    <form action="{{ route('login.post') }}" method="POST">
+                        @csrf
+                        <div class="mb-3">
+                            <label class="form-label">Usuário</label>
+                            <input type="text" name="login" class="form-control" placeholder="admin ou prof" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Senha</label>
+                            <input type="password" name="password" class="form-control" placeholder="****" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">ENTRAR NO SISTEMA</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
